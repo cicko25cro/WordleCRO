@@ -129,6 +129,40 @@ let maksHintova = 0;
 let preostaliHintovi = 0;
 let iskoristeniHintovi = new Set();
 
+const mainMeniEl = document.getElementById('main-meni');
+const igraEkranEl = document.getElementById('igra-ekran');
+
+function postaviVidljivostModa(mod) {
+    trenutniMod = mod;
+    if (mod === null) {
+        mainMeniEl.classList.remove('skriveno');
+        igraEkranEl.classList.add('skriveno');
+    } else {
+        mainMeniEl.classList.add('skriveno');
+        igraEkranEl.classList.remove('skriveno');
+    }
+}
+
+async function pokreniInfiniteMod() {
+    postaviVidljivostModa('infinite');
+    if (rjecnik.length === 0) {
+        await ucitajRjecnik();
+    } else {
+        pokreniNovuIgru();
+    }
+}
+
+function prikaziInfoZaDnevniMod() {
+    alert('Dnevni Wordle s MongoDB ljestvicom bit će spojen u sljedećem koraku. Sada testiramo Infinite Wordle!');
+}
+
+document.getElementById('btn-mod-infinite').addEventListener('click', pokreniInfiniteMod);
+document.getElementById('btn-mod-dnevni').addEventListener('click', prikaziInfoZaDnevniMod);
+document.getElementById('btn-nazad-meni').addEventListener('click', () => {
+    igraGotova = true;
+    postaviVidljivostModa(null);
+});
+
 function tokeniziraj(rijec) {
     return rijec.toUpperCase()
         .replace(/LJ/g, '1')

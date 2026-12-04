@@ -203,3 +203,92 @@ h1 {
     padding: 10px 18px;
     font-size: 14px;
 }
+
+#main-meni {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+    max-width: 420px;
+    width: 100%;
+}
+
+.meni-opis {
+    margin: 0;
+    color: #d7dadc;
+    font-size: 15px;
+}
+
+.meni-opcije {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.meni-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    background-color: #222226;
+    color: #ffffff;
+    border: 1px solid #3a3a3c;
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.meni-btn:hover {
+    background-color: #2c2c32;
+    border-color: #6b6b70;
+    transform: translateY(-1px);
+}
+
+.meni-btn-primarni {
+    border-color: #538d4e;
+    background-color: #1c2b1d;
+}
+
+.meni-btn-primarni:hover {
+    background-color: #243825;
+}
+
+.meni-btn strong {
+    font-size: 16px;
+}
+
+.meni-btn span {
+    font-size: 12px;
+    color: #b5b7ba;
+}
+
+#igra-ekran {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+#igra-ekran.skriveno,
+#main-meni.skriveno {
+    display: none;
+}
+
+.sporedni-btn {
+    background-color: #2a2a2e;
+    color: #e5e5e7;
+    border: 1px solid #45454a;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sporedni-btn:hover {
+    background-color: #36363c;
+}

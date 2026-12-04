@@ -20,7 +20,7 @@
             </button>
             <button type="button" id="btn-mod-dnevni" class="meni-btn">
                 <strong>Dnevni Wordle</strong>
-                <span>Jedna riječ dnevno · MongoDB score (uskoro)</span>
+                <span>Jedna riječ dnevno · MongoDB ljestvica</span>
             </button>
         </div>
     </section>
@@ -29,10 +29,29 @@
     <main id="igra-ekran" class="skriveno">
         <div id="status-traka">
             <button type="button" id="btn-nazad-meni" class="sporedni-btn">← Izbornik</button>
+            <div id="mod-oznaka">Mod: -</div>
             <div id="info">Učitavanje riječi...</div>
             <div id="brojac-hintova">Hintovi: 0 / 0</div>
             <div id="score-box">Score: <span id="score-vrijednost">0</span></div>
         </div>
+
+        <!-- DNEVNI MOD: NADIMAK I LJESTVICA -->
+        <section id="dnevni-panel" class="skriveno" aria-label="Dnevni izazov i ljestvica">
+            <div class="dnevni-igrac-red">
+                <label for="dnevni-nick">Nadimak:</label>
+                <input type="text" id="dnevni-nick" maxlength="18" placeholder="Upiši nadimak...">
+                <button type="button" id="btn-spremi-nick" class="sporedni-btn">Spremi</button>
+            </div>
+            <div id="dnevni-status" class="dnevni-status"></div>
+
+            <div class="ljestvica-box">
+                <div class="ljestvica-zaglavlje">
+                    <strong>Dnevna ljestvica</strong>
+                    <button type="button" id="btn-osvjezi-ljestvicu" class="sporedni-btn">Osvježi</button>
+                </div>
+                <ol id="ljestvica-lista"></ol>
+            </div>
+        </section>
 
         <div id="hintovi-panel" aria-label="Hintovi">
             <button type="button" class="hint-btn" id="hint-1" data-hint-level="1">

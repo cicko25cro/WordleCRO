@@ -110,12 +110,15 @@ const SCORE_CONFIG = {
     hintKazne: { 1: 25, 2: 50, 3: 75 },
     poZelenom: 15,
     poZutom: 5,
-    pragSivihZaKaznu: 3,   // ako je >= 3 siva polja u redu, oduzima bodove
+    pragSivihZaKaznu: 3,
     kaznaZaSiva: 15,
     bonusPoRedu: [200, 160, 130, 100, 70, 50],
     bonusBezHintova: 40
 };
 
+const API_DAILY_URL = '/api/daily';
+
+let trenutniMod = null; // null | 'infinite' | 'dnevni'
 let rjecnik = [];
 let tajnaRijecRaw = '';
 let tajnaRijec = [];
@@ -128,36 +131,192 @@ let score = 0;
 let maksHintova = 0;
 let preostaliHintovi = 0;
 let iskoristeniHintovi = new Set();
+let rezultatPoslanZaDan = false;
 
 const mainMeniEl = document.getElementById('main-meni');
 const igraEkranEl = document.getElementById('igra-ekran');
+const dnevniPanelEl = document.getElementById('dnevni-panel');
+const modOznakaEl = document.getElementById('mod-oznaka');
+const novaIgraBtn = document.getElementById('nova-igra');
+const nickInputEl = document.getElementById('dnevni-nick');
+const dnevniStatusEl = document.getElementById('dnevni-status');
+const ljestvicaListaEl = document.getElementById('ljestvica-lista');
+
+function dohvatiDanasnjiDatum() {
+    const sada = new Date();
+    const y = sada.getFullYear();
+    const m = String(sada.getMonth() + 1).padStart(2, '0');
+    const d = String(sada.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+}
+
+function odaberiDnevnuRijec(listaRijeci, datumStr) {
+    let hash = 0;
+    for (let i = 0; i < datumStr.length; i++) {
+        hash = (hash * 31 + datumStr.charCodeAt(i)) >>> 0;
+    }
+    return listaRijeci[hash % listaRijeci.length];
+}
+
+function dohvatiPlayerId() {
+    let id = localStorage.getItem('wordlecro_player_id');
+    if (!id) {
+        id = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+        localStorage.setItem('wordlecro_player_id', id);
+    }
+    return id;
+}
+
+function dohvatiNadimak() {
+    return (localStorage.getItem('wordlecro_nickname') || '').trim();
+}
+
+function spremiNadimak(noviNick) {
+    const cisti = String(noviNick || '').trim().slice(0, 18);
+    if (!cisti) {
+        prikaziPoruku('Upiši nadimak prije spremanja.');
+        return false;
+    }
+    localStorage.setItem('wordlecro_nickname', cisti);
+    nickInputEl.value = cisti;
+    prikaziPoruku(`Nadimak spremljen: ${cisti}`);
+    return true;
+}
 
 function postaviVidljivostModa(mod) {
     trenutniMod = mod;
     if (mod === null) {
         mainMeniEl.classList.remove('skriveno');
         igraEkranEl.classList.add('skriveno');
-    } else {
-        mainMeniEl.classList.add('skriveno');
-        igraEkranEl.classList.remove('skriveno');
+        return;
+    }
+
+    mainMeniEl.classList.add('skriveno');
+    igraEkranEl.classList.remove('skriveno');
+
+    if (mod === 'infinite') {
+        modOznakaEl.textContent = 'Mod: Infinite';
+        dnevniPanelEl.classList.add('skriveno');
+        novaIgraBtn.classList.remove('skriveno');
+    } else if (mod === 'dnevni') {
+        modOznakaEl.textContent = `Mod: Dnevni (${dohvatiDanasnjiDatum()})`;
+        dnevniPanelEl.classList.remove('skriveno');
+        novaIgraBtn.classList.add('skriveno');
+        nickInputEl.value = dohvatiNadimak();
+    }
+}
+
+async function dohvatiLjestvicu(dan) {
+    ljestvicaListaEl.innerHTML = '<li>Učitavanje ljestvice...</li>';
+    try {
+        const res = await fetch(`${API_DAILY_URL}?day=${encodeURIComponent(dan)}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const podaci = await res.json();
+
+        if (!Array.isArray(podaci) || podaci.length === 0) {
+            ljestvicaListaEl.innerHTML = '<li>Još nema rezultata za danas. Budi prvi!</li>';
+            return;
+        }
+
+        ljestvicaListaEl.innerHTML = '';
+        podaci.forEach((stavka, idx) => {
+            const li = document.createElement('li');
+            const ikona = stavka.won ? '✅' : '❌';
+            li.innerHTML = `
+                <span>#${idx + 1} <strong>${stavka.nickname}</strong> ${ikona} (${stavka.attempts}/6)</span>
+                <span><strong>${stavka.score}</strong> bod.</span>
+            `;
+            ljestvicaListaEl.appendChild(li);
+        });
+    } catch (err) {
+        ljestvicaListaEl.innerHTML = `<li>Greška pri dohvaćanju ljestvice (${err.message}).</li>`;
+    }
+}
+
+async function posaljiDnevniRezultat(won, pokusajaIskoristeno) {
+    if (trenutniMod !== 'dnevni' || rezultatPoslanZaDan) return;
+
+    const dan = dohvatiDanasnjiDatum();
+    const playerId = dohvatiPlayerId();
+    let nickname = dohvatiNadimak();
+
+    if (!nickname) {
+        nickname = `Igrac_${playerId.slice(0, 4)}`;
+        localStorage.setItem('wordlecro_nickname', nickname);
+        nickInputEl.value = nickname;
+    }
+
+    rezultatPoslanZaDan = true;
+    localStorage.setItem(`wordlecro_daily_done_${dan}`, JSON.stringify({ score, attempts: pokusajaIskoristeno, won }));
+
+    try {
+        const res = await fetch(API_DAILY_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                day: dan,
+                playerId,
+                nickname,
+                score,
+                attempts: pokusajaIskoristeno,
+                won
+            })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        dnevniStatusEl.textContent = `Rezultat (${score} bod.) spremljen za ${dan}.`;
+        await dohvatiLjestvicu(dan);
+    } catch (err) {
+        rezultatPoslanZaDan = false;
+        dnevniStatusEl.textContent = `Nije uspjelo slanje rezultata (${err.message}).`;
     }
 }
 
 async function pokreniInfiniteMod() {
     postaviVidljivostModa('infinite');
     if (rjecnik.length === 0) {
-        await ucitajRjecnik();
+        await ucitajRjecnik(true);
     } else {
         pokreniNovuIgru();
     }
 }
 
-function prikaziInfoZaDnevniMod() {
-    alert('Dnevni Wordle s MongoDB ljestvicom bit će spojen u sljedećem koraku. Sada testiramo Infinite Wordle!');
+async function pokreniDnevniMod() {
+    postaviVidljivostModa('dnevni');
+    if (rjecnik.length === 0) {
+        await ucitajRjecnik(false);
+    }
+    if (rjecnik.length === 0) return;
+
+    const dan = dohvatiDanasnjiDatum();
+    const dnevnaRijec = odaberiDnevnuRijec(rjecnik, dan);
+    pokreniNovuIgru(dnevnaRijec);
+
+    const vecOdigrano = localStorage.getItem(`wordlecro_daily_done_${dan}`);
+    if (vecOdigrano) {
+        const spremljeno = JSON.parse(vecOdigrano);
+        score = spremljeno.score || 0;
+        rezultatPoslanZaDan = true;
+        igraGotova = true;
+        sinkronizirajHintove();
+        osvjeziStatus();
+        dnevniStatusEl.textContent = `Već si odigrao dnevni izazov (${dan}) — rezultat: ${score} bod.`;
+        prikaziZavrsnuRijec('DANAŠNJA RIJEČ JE:', Boolean(spremljeno.won));
+    } else {
+        rezultatPoslanZaDan = false;
+        dnevniStatusEl.textContent = `Današnji izazov (${dan}) je aktivan — rezultat se šalje na završetku.`;
+    }
+
+    await dohvatiLjestvicu(dan);
 }
 
 document.getElementById('btn-mod-infinite').addEventListener('click', pokreniInfiniteMod);
-document.getElementById('btn-mod-dnevni').addEventListener('click', prikaziInfoZaDnevniMod);
+document.getElementById('btn-mod-dnevni').addEventListener('click', pokreniDnevniMod);
+document.getElementById('btn-spremi-nick').addEventListener('click', () => {
+    spremiNadimak(nickInputEl.value);
+});
+document.getElementById('btn-osvjezi-ljestvicu').addEventListener('click', () => {
+    dohvatiLjestvicu(dohvatiDanasnjiDatum());
+});
 document.getElementById('btn-nazad-meni').addEventListener('click', () => {
     igraGotova = true;
     postaviVidljivostModa(null);
@@ -444,7 +603,6 @@ function provjeriPokusaj() {
     const preostaloUTajni = [...tajnaRijec];
     const statusi = Array(n).fill('sivo');
 
-    // 1. faza: točno slovo/token na točnom mjestu -> ZELENO
     for (let i = 0; i < n; i++) {
         if (trenutniPokusaj[i] === preostaloUTajni[i]) {
             statusi[i] = 'zeleno';
@@ -452,7 +610,6 @@ function provjeriPokusaj() {
         }
     }
 
-    // 2. faza: postoji u tajnoj riječi na drugom mjestu -> ŽUTO
     for (let i = 0; i < n; i++) {
         if (statusi[i] !== 'sivo') continue;
 
@@ -471,11 +628,15 @@ function provjeriPokusaj() {
     }
 
     const deltaBodova = izracunajBodoveZaRed(statusi, trenutniRed);
+    const pokusajaIskoristeno = trenutniRed + 1;
 
     if (statusi.every(s => s === 'zeleno')) {
         igraGotova = true;
         sinkronizirajHintove();
         prikaziZavrsnuRijec(`BRAVO! POGODIO SI RIJEČ (+${deltaBodova} bodova):`, true);
+        if (trenutniMod === 'dnevni') {
+            posaljiDnevniRezultat(true, pokusajaIskoristeno);
+        }
         return;
     }
 
@@ -491,17 +652,25 @@ function provjeriPokusaj() {
         igraGotova = true;
         sinkronizirajHintove();
         prikaziZavrsnuRijec('KRAJ IGRE! TRAŽENA RIJEČ JE:', false);
+        if (trenutniMod === 'dnevni') {
+            posaljiDnevniRezultat(false, 6);
+        }
     }
 }
 
-function pokreniNovuIgru() {
+function pokreniNovuIgru(zadanaRijec = null) {
     if (rjecnik.length === 0) {
-        prikaziPoruku("Rječnik nije učitan. Provjeri rijeci.json i lokalni server.");
+        prikaziPoruku("Rječnik nije učitan. Provjeri rijeci.json i server.");
         return;
     }
 
-    tajnaRijecRaw = rjecnik[Math.floor(Math.random() * rjecnik.length)].toUpperCase();
+    const odabrana = zadanaRijec || rjecnik[Math.floor(Math.random() * rjecnik.length)];
+    tajnaRijecRaw = odabrana.toUpperCase();
     tajnaRijec = tokeniziraj(tajnaRijecRaw);
+
+    if (trenutniMod === 'dnevni') {
+        score = 0;
+    }
 
     trenutniRed = 0;
     trenutniPokusaj = [];
@@ -516,7 +685,7 @@ function pokreniNovuIgru() {
     postaviDuljinuRijeci(tajnaRijec.length);
 }
 
-async function ucitajRjecnik() {
+async function ucitajRjecnik(pokreniOdmah = true) {
     try {
         const res = await fetch('rijeci.json');
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -531,7 +700,9 @@ async function ucitajRjecnik() {
                 .map(r => r.trim().toUpperCase())
         )];
 
-        pokreniNovuIgru();
+        if (pokreniOdmah) {
+            pokreniNovuIgru();
+        }
     } catch (err) {
         rjecnik = [];
         document.getElementById('info').textContent = 'Greška pri učitavanju rječnika';
@@ -547,7 +718,7 @@ document.querySelectorAll('.hint-btn').forEach(btn => {
 });
 
 document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || igraGotova) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || igraGotova || trenutniMod === null) return;
 
     if (e.key === 'Enter') {
         e.preventDefault();
@@ -569,6 +740,4 @@ document.addEventListener('keydown', (e) => {
     obradiUnos(slovo);
 });
 
-document.getElementById('nova-igra').addEventListener('click', pokreniNovuIgru);
-
-ucitajRjecnik();
+novaIgraBtn.addEventListener('click', () => pokreniNovuIgru());

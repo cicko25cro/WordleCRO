@@ -292,3 +292,75 @@ h1 {
 .sporedni-btn:hover {
     background-color: #36363c;
 }
+
+#mod-oznaka {
+    font-weight: bold;
+    color: #9ec5fe;
+}
+
+#dnevni-panel {
+    width: 100%;
+    max-width: 480px;
+    background-color: #1a1a1e;
+    border: 1px solid #323238;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+}
+
+.dnevni-igrac-red {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.dnevni-igrac-red input {
+    flex: 1 1 140px;
+    background-color: #121213;
+    color: #ffffff;
+    border: 1px solid #45454a;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+.dnevni-status {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #c8ccd0;
+}
+
+.ljestvica-box {
+    margin-top: 12px;
+    border-top: 1px solid #2e2e34;
+    padding-top: 10px;
+}
+
+.ljestvica-zaglavlje {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+#ljestvica-lista {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#ljestvica-lista li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    background-color: #222227;
+    padding: 5px 8px;
+    border-radius: 6px;
+}

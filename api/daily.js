@@ -1,18 +1,37 @@
 import { MongoClient } from 'mongodb';
 
-const uri = process.env.MONGODB_URI;
 let cachedClient = null;
+let cachedPromise = null;
 
 async function getDb() {
-    if (!cachedClient) {
-        cachedClient = new MongoClient(uri);
-        await cachedClient.connect();
+    const uri = process.env.MONGODB_URI;
+    if (!uri) {
+        throw new Error('Nedostaje MONGODB_URI u environment varijablama');
     }
+
+    if (cachedClient && cachedClient.topology && cachedClient.topology.isDestroyed()) {
+        cachedClient = null;
+        cachedPromise = null;
+    }
+
+    if (!cachedClient) {
+        if (!cachedPromise) {
+            const client = new MongoClient(uri);
+            cachedPromise = client.connect().then(() => {
+                cachedClient = client;
+                return client;
+            }).catch((err) => {
+                cachedPromise = null;
+                throw err;
+            });
+        }
+        await cachedPromise;
+    }
+
     return cachedClient.db('wordlecro');
 }
 
 export default async function handler(req, res) {
-    // Dozvoli pozive s tvog GitHub Pages frontenda
     res.setHeader('Access-Control-Allow-Origin', 'https://cicko25cro.github.io');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -25,7 +44,6 @@ export default async function handler(req, res) {
         const db = await getDb();
         const col = db.collection('daily_scores');
 
-        // GET /api/daily?day=2026-12-04 -> vraća top 20 za taj dan
         if (req.method === 'GET') {
             const day = String(req.query.day || '').trim();
             if (!day) return res.status(400).json({ error: 'Nedostaje day parametar' });
@@ -39,7 +57,6 @@ export default async function handler(req, res) {
             return res.status(200).json(rezultati);
         }
 
-        // POST /api/daily -> sprema ili ažurira score igrača za taj dan
         if (req.method === 'POST') {
             const { day, playerId, nickname, score, attempts, won } = req.body || {};
 
@@ -49,7 +66,6 @@ export default async function handler(req, res) {
 
             const cistiNick = String(nickname).trim().slice(0, 18);
 
-            // Jedan zapis po playerId + day (da isti igrač ne spama ljestvicu)
             await col.updateOne(
                 { day, playerId },
                 {

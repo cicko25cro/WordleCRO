@@ -214,7 +214,7 @@ async function dohvatiLjestvicu(dan) {
         const podaci = await res.json();
 
         if (!Array.isArray(podaci) || podaci.length === 0) {
-            ljestvicaListaEl.innerHTML = '<li>Još nema rezultata za danas. Budi prvi!</li>';
+            ljestvicaListaEl.innerHTML = '<li>Još nitko nije pristupio ni odigrao dnevni Wordle za ovaj dan.</li>';
             return;
         }
 

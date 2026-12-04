@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordleCRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>WordleCRO</h1>
+
+    <div id="status-traka">
+        <div id="info">Učitavanje riječi...</div>
+        <div id="brojac-hintova">Hintovi: 0 / 0</div>
+        <div id="score-box">Score: <span id="score-vrijednost">0</span></div>
+    </div>
+
+    <div id="hintovi-panel" aria-label="Hintovi">
+        <button type="button" class="hint-btn" id="hint-1" data-hint-level="1">
+            <span class="bulb">💡</span>
+            <span>Hint 1: Slova</span>
+        </button>
+        <button type="button" class="hint-btn" id="hint-2" data-hint-level="2">
+            <span class="bulb">💡</span>
+            <span>Hint 2: Opis</span>
+        </button>
+        <button type="button" class="hint-btn" id="hint-3" data-hint-level="3">
+            <span class="bulb">💡</span>
+            <span>Hint 3: Shuffle</span>
+        </button>
+    </div>
+
+    <div id="hint-ispis"></div>
+    <div id="poruka"></div>
+    <div id="zavrsna-rijec" class="skriveno"></div>
+
+    <div id="ploca"></div>
+    <div id="tipkovnica"></div>
+
+    <button type="button" id="nova-igra">Nova riječ</button>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

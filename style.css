@@ -1,0 +1,205 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    background-color: #121213;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    letter-spacing: 2px;
+    border-bottom: 1px solid #3a3a3c;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+#status-traka {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    font-size: 14px;
+    color: #d7dadc;
+    margin-bottom: 12px;
+}
+
+#score-box {
+    font-weight: bold;
+    color: #79b873;
+}
+
+#hintovi-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.hint-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #2b5c8f;
+    color: #ffffff;
+    border: 1px solid #4682b4;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.hint-btn:hover:not(:disabled) {
+    background-color: #3572b0;
+    transform: translateY(-1px);
+}
+
+.hint-btn.iskoristen {
+    background-color: #253829;
+    border-color: #538d4e;
+    opacity: 0.75;
+}
+
+/* Zatamnjene / zaključane ikone kad duljina riječi ne otključava hint */
+.hint-btn.zakljucan,
+.hint-btn:disabled {
+    background-color: #09090a;
+    border-color: #1f1f22;
+    color: #4a4a50;
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.hint-btn.zakljucan .bulb,
+.hint-btn:disabled .bulb {
+    filter: grayscale(100%) brightness(0.35);
+}
+
+#hint-ispis {
+    min-height: 22px;
+    max-width: 520px;
+    font-size: 13px;
+    color: #ffe082;
+    text-align: center;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+#poruka {
+    min-height: 22px;
+    font-weight: bold;
+    color: #f8d7da;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.skriveno {
+    display: none;
+}
+
+#zavrsna-rijec {
+    margin: 6px 0 10px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background-color: #1e242b;
+    border: 1px solid #538d4e;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+#zavrsna-rijec .rijec-veliko {
+    display: block;
+    margin-top: 4px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #8be284;
+}
+
+#ploca {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 5px;
+    margin: 10px 0 18px;
+    max-width: 100%;
+}
+
+.red {
+    display: grid;
+    gap: 5px;
+    justify-content: center;
+}
+
+.polje {
+    width: clamp(34px, 8vw, 55px);
+    height: clamp(34px, 8vw, 55px);
+    border: 2px solid #3a3a3c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(16px, 4vw, 24px);
+    font-weight: bold;
+    text-transform: uppercase;
+    box-sizing: border-box;
+}
+
+.zeleno {
+    background-color: #538d4e;
+    border-color: #538d4e;
+}
+
+.zuto {
+    background-color: #b59f3b;
+    border-color: #b59f3b;
+}
+
+.sivo {
+    background-color: #3a3a3c;
+    border-color: #3a3a3c;
+}
+
+#tipkovnica {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.tipka-red {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+}
+
+#tipkovnica button,
+#nova-igra {
+    background-color: #818384;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 11px 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    min-width: 28px;
+}
+
+#tipkovnica button:hover,
+#nova-igra:hover {
+    opacity: 0.85;
+}
+
+#nova-igra {
+    margin-top: 14px;
+    background-color: #538d4e;
+    padding: 10px 18px;
+    font-size: 14px;
+}

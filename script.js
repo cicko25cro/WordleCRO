@@ -179,6 +179,7 @@ function spremiNadimak(noviNick) {
     }
     localStorage.setItem('wordlecro_nickname', cisti);
     nickInputEl.value = cisti;
+    nickInputEl.blur();
     prikaziPoruku(`Nadimak spremljen: ${cisti}`);
     return true;
 }
@@ -313,6 +314,12 @@ document.getElementById('btn-mod-infinite').addEventListener('click', pokreniInf
 document.getElementById('btn-mod-dnevni').addEventListener('click', pokreniDnevniMod);
 document.getElementById('btn-spremi-nick').addEventListener('click', () => {
     spremiNadimak(nickInputEl.value);
+});
+nickInputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        spremiNadimak(nickInputEl.value);
+    }
 });
 document.getElementById('btn-osvjezi-ljestvicu').addEventListener('click', () => {
     dohvatiLjestvicu(dohvatiDanasnjiDatum());
@@ -718,6 +725,8 @@ document.querySelectorAll('.hint-btn').forEach(btn => {
 });
 
 document.addEventListener('keydown', (e) => {
+    const tag = e.target?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
     if (e.ctrlKey || e.metaKey || e.altKey || igraGotova || trenutniMod === null) return;
 
     if (e.key === 'Enter') {

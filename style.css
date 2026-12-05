@@ -364,3 +364,24 @@ h1 {
     padding: 5px 8px;
     border-radius: 6px;
 }
+
+.polje.zeleno,
+#tipkovnica button.zeleno {
+    background-color: #538d4e;
+    border-color: #538d4e;
+    color: #ffffff;
+}
+
+.polje.zuto,
+#tipkovnica button.zuto {
+    background-color: #b59f3b;
+    border-color: #b59f3b;
+    color: #ffffff;
+}
+
+.polje.sivo,
+#tipkovnica button.sivo {
+    background-color: #3a3a3c;
+    border-color: #3a3a3c;
+    color: #9a9a9e;
+}

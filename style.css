@@ -65,7 +65,6 @@ h1 {
     opacity: 0.75;
 }
 
-/* Zatamnjene / zaključane ikone kad duljina riječi ne otključava hint */
 .hint-btn.zakljucan,
 .hint-btn:disabled {
     background-color: #09090a;
@@ -150,21 +149,6 @@ h1 {
     box-sizing: border-box;
 }
 
-.zeleno {
-    background-color: #538d4e;
-    border-color: #538d4e;
-}
-
-.zuto {
-    background-color: #b59f3b;
-    border-color: #b59f3b;
-}
-
-.sivo {
-    background-color: #3a3a3c;
-    border-color: #3a3a3c;
-}
-
 #tipkovnica {
     display: flex;
     flex-direction: column;
@@ -209,9 +193,34 @@ h1 {
     flex-direction: column;
     align-items: center;
     gap: 14px;
-    margin-top: 24px;
-    max-width: 420px;
+    margin-top: 18px;
+    max-width: 460px;
     width: 100%;
+}
+
+.meni-uvod {
+    background-color: #19191d;
+    border: 1px solid #2e2e36;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #d7dadc;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.meni-uvod p {
+    margin: 0 0 8px;
+}
+
+.meni-uvod p:last-child {
+    margin-bottom: 0;
+}
+
+.meni-nacini-info {
+    color: #b5b7ba;
+    font-size: 12.5px;
 }
 
 .meni-opis {
@@ -243,18 +252,9 @@ h1 {
 }
 
 .meni-btn:hover {
-    background-color: #2c2c32;
-    border-color: #6b6b70;
-    transform: translateY(-1px);
-}
-
-.meni-btn-primarni {
+    background-color: #1f3620;
     border-color: #538d4e;
-    background-color: #1c2b1d;
-}
-
-.meni-btn-primarni:hover {
-    background-color: #243825;
+    transform: translateY(-1px);
 }
 
 .meni-btn strong {
@@ -266,6 +266,15 @@ h1 {
     color: #b5b7ba;
 }
 
+.mjesecni-panel {
+    width: 100%;
+    background-color: #1a1a1e;
+    border: 1px solid #323238;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-sizing: border-box;
+}
+
 #igra-ekran {
     display: flex;
     flex-direction: column;
@@ -274,7 +283,8 @@ h1 {
 }
 
 #igra-ekran.skriveno,
-#main-meni.skriveno {
+#main-meni.skriveno,
+.mjesecni-panel.skriveno {
     display: none;
 }
 
@@ -347,16 +357,18 @@ h1 {
     margin-bottom: 8px;
 }
 
-#ljestvica-lista {
+.scrollable-lista {
     margin: 0;
     padding-left: 20px;
     font-size: 13px;
     display: flex;
     flex-direction: column;
     gap: 5px;
+    max-height: 220px;
+    overflow-y: auto;
 }
 
-#ljestvica-lista li {
+.scrollable-lista li {
     display: flex;
     justify-content: space-between;
     gap: 10px;

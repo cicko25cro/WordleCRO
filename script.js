@@ -1,105 +1,3 @@
-const OPISI_RIJECI = {
-    "PAS": "Domaća životinja, vjerni pratitelj.",
-    "LAV": "Velika mačka, često zvan kraljem životinja.",
-    "ZEC": "Brza životinja dugih ušiju.",
-    "SOK": "Tekući napitak od voća ili povrća.",
-    "NOĆ": "Tamni dio dana.",
-    "DAN": "Svijetli dio dana.",
-    "MORE": "Velika slana vodena površina.",
-    "NEBO": "Prostor iznad tla i oblaka.",
-    "RIJEKA": "Tekuća voda ili lučki grad na Kvarneru.",
-    "ŠUMA": "Gusto obraslo područje s puno drveća.",
-    "GRAD": "Veće urbano naselje.",
-    "SELO": "Manje naselje izvan grada.",
-    "KUĆA": "Objekt za stanovanje.",
-    "SOBA": "Prostorija u stanu ili kući.",
-    "STOL": "Komad namještaja s pločom.",
-    "KRUH": "Osnovna pekarska namirnica.",
-    "VODA": "Bezbojna tekućina ključna za život.",
-    "VINO": "Piće koje nastaje od grožđa.",
-    "KAFA": "Tamni topli napitak od prženih zrna.",
-    "ČAJ": "Topli napitak od bilja ili listova.",
-    "SUNCE": "Zvijezda u središtu našeg sustava.",
-    "MJESEC": "Prirodni satelit Zemlje.",
-    "ZVIJEZDA": "Svijetleće nebesko tijelo na noćnom nebu.",
-    "OBLAK": "Nakupina kapljica vode ili leda na nebu.",
-    "KIŠA": "Oborina u obliku kapljica.",
-    "SNIJEG": "Bijele pahuljice zaleđene vode.",
-    "VJETAR": "Strujanje zraka.",
-    "OLUJA": "Jako nevrijeme s vjetrom i oborinama.",
-    "OTOK": "Kopno okruženo vodom sa svih strana.",
-    "OBLAČAK": "Mali, nježni oblak.",
-    "LJUBAV": "Duboka naklonost i privrženost.",
-    "SREĆA": "Osjećaj radosti i zadovoljstva.",
-    "TUGA": "Osjećaj žalosti ili sjete.",
-    "NADA": "Očekivanje dobrog ishoda.",
-    "MIR": "Spokoj i odsutnost sukoba.",
-    "SNAGA": "Fizička ili unutarnja moć.",
-    "ZNANJE": "Skup činjenica i vještina stečenih učenjem.",
-    "ISTINA": "Ono što odgovara stvarnosti.",
-    "SLOBODA": "Stanje neovisnosti i izbora.",
-    "ŽIVOT": "Razdoblje postojanja živih bića.",
-    "KNJIGA": "Uvezani listovi papira s tekstom.",
-    "SLOVO": "Znak pisma koji predstavlja glas.",
-    "RIJEČ": "Osnovna jedinica jezika sa značenjem.",
-    "PRIČA": "Kratko pripovjedno djelo.",
-    "PJESMA": "Djelo u stihovima ili glazbeni zapis.",
-    "GLAZBA": "Umjetnost zvukova i ritma.",
-    "FILM": "Pokretne slike ispričane kao priča.",
-    "SLIKA": "Likovni prikaz ili fotografija.",
-    "BOJA": "Vizualno svojstvo koje oko vidi pod svjetlom.",
-    "ZVUK": "Titranje koje čujemo.",
-    "ŠKOLA": "Ustanova za obrazovanje.",
-    "UČENIK": "Osoba koja pohađa školu.",
-    "UČITELJ": "Osoba koja poučava.",
-    "ISPIT": "Provjera znanja.",
-    "OCJENA": "Školska potvrda uspjeha.",
-    "PLASTIKA": "Sintetički materijal ili kiparsko djelo.",
-    "PAPIR": "Tanki list za pisanje ili omatanje.",
-    "OLOVKA": "Pribor za pisanje i crtanje s grafitom.",
-    "BILJEŽNICA": "Sveska za pisanje bilješki.",
-    "KARTA": "Zemljovid ili karta za igru/put.",
-    "PTICA": "Životinja s perjem i krilima.",
-    "RIBA": "Vodena životinja sa škrgama.",
-    "MAČKA": "Domaća životinja koja prede.",
-    "KONJ": "Velika životinja za jahanje i vuču.",
-    "MEDVJED": "Krupni šumski sisavac.",
-    "VUK": "Divlji srodnik psa.",
-    "LISICA": "Lukava životinja crvenkastog krzna.",
-    "JEŽ": "Mali sisavac prekriven bodljama.",
-    "SOVA": "Noćna ptica velikih očiju.",
-    "ORAO": "Velika ptica grabljivica.",
-    "DRVO": "Višegodišnja biljka s deblom.",
-    "CVIJET": "Ukrasni dio biljke.",
-    "TRAVA": "Niska zelena biljka na livadi ili tlu.",
-    "LIST": "Zeleni dio biljke.",
-    "GRANA": "Izdanak stabla ili grma.",
-    "KORIJEN": "Podzemni dio biljke.",
-    "PLOD": "Dio biljke koji nosi sjemenke.",
-    "JABUKA": "Okruglo voće tanke kore.",
-    "KRUŠKA": "Sočno voće suženog vrha.",
-    "ŠLJIVA": "Koštičavo voće tamne kore.",
-    "ZAGREB": "Glavni grad Hrvatske.",
-    "SPLIT": "Najveći grad u Dalmaciji.",
-    "OSIJEK": "Najveći grad u Slavoniji.",
-    "ZADAR": "Dalmatinski grad bogate povijesti.",
-    "PULA": "Istarski grad poznat po amfiteatru.",
-    "DUBROVNIK": "Grad na krajnjem jugu Hrvatske.",
-    "ŠIBENIK": "Grad na ušću Krke.",
-    "VARAŽDIN": "Barokni grad na sjeveru Hrvatske.",
-    "KARLOVAC": "Grad na četiri rijeke.",
-    "ČOVJEK": "Ljudsko biće.",
-    "PRIJATELJ": "Bliska osoba s kojom se rado družiš.",
-    "OBITELJ": "Najbliži srodnici.",
-    "MAJKA": "Ženski roditelj.",
-    "OTAC": "Muški roditelj.",
-    "BRAT": "Muški potomak istih roditelja.",
-    "SESTRA": "Ženski potomak istih roditelja.",
-    "PUTOVANJE": "Odlazak u druga mjesta.",
-    "IZLET": "Kraće putovanje radi obilaska ili odmora.",
-    "ODMOR": "Predah i opuštanje."
-};
-
 const rasporedTipki = [
     ['Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O', 'P', 'Š', 'Đ'],
     ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Č', 'Ć', 'Ž'],
@@ -120,6 +18,7 @@ const API_DAILY_URL = '/api/daily';
 
 let trenutniMod = null; // null | 'infinite' | 'dnevni'
 let rjecnik = [];
+let opisiRijeci = {};
 let tajnaRijecRaw = '';
 let tajnaRijec = [];
 let duljinaRijeci = 5;
@@ -136,6 +35,9 @@ let rezultatPoslanZaDan = false;
 const mainMeniEl = document.getElementById('main-meni');
 const igraEkranEl = document.getElementById('igra-ekran');
 const dnevniPanelEl = document.getElementById('dnevni-panel');
+const mjesecniPanelEl = document.getElementById('mjesecni-panel');
+const mjesecniNaslovEl = document.getElementById('mjesecni-naslov');
+const mjesecnaListaEl = document.getElementById('mjesecna-lista');
 const modOznakaEl = document.getElementById('mod-oznaka');
 const novaIgraBtn = document.getElementById('nova-igra');
 const nickInputEl = document.getElementById('dnevni-nick');
@@ -148,6 +50,10 @@ function dohvatiDanasnjiDatum() {
     const m = String(sada.getMonth() + 1).padStart(2, '0');
     const d = String(sada.getDate()).padStart(2, '0');
     return `${y}-${m}-${d}`;
+}
+
+function dohvatiTekuciMjesec() {
+    return dohvatiDanasnjiDatum().slice(0, 7); // YYYY-MM
 }
 
 function odaberiDnevnuRijec(listaRijeci, datumStr) {
@@ -234,6 +140,62 @@ async function dohvatiLjestvicu(dan) {
     }
 }
 
+function agregirajMjesecneRezultate(zapisi) {
+    const mapa = new Map();
+
+    zapisi.forEach((zapis) => {
+        const ime = String(zapis.nickname || 'Igrac').trim();
+        const kljuc = ime.toLowerCase();
+        const bodovi = Number(zapis.score) || 0;
+
+        if (!mapa.has(kljuc)) {
+            mapa.set(kljuc, {
+                nickname: ime,
+                totalScore: 0,
+                gamesPlayed: 0
+            });
+        }
+        const stavka = mapa.get(kljuc);
+        stavka.totalScore += bodovi;
+        stavka.gamesPlayed += 1;
+    });
+
+    return [...mapa.values()].sort((a, b) => b.totalScore - a.totalScore || b.gamesPlayed - a.gamesPlayed);
+}
+
+async function dohvatiMjesecnuLjestvicu(mjesec = dohvatiTekuciMjesec()) {
+    mjesecniPanelEl.classList.remove('skriveno');
+    mjesecniNaslovEl.textContent = `Mjesečni poredak (${mjesec})`;
+    mjesecnaListaEl.innerHTML = '<li>Učitavanje mjesečne ljestvice...</li>';
+
+    try {
+        const res = await fetch(`${API_DAILY_URL}?month=${encodeURIComponent(mjesec)}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const podaci = await res.json();
+
+        const rangLista = Array.isArray(podaci) && podaci.length > 0 && 'totalScore' in podaci[0]
+            ? podaci
+            : agregirajMjesecneRezultate(Array.isArray(podaci) ? podaci : []);
+
+        if (rangLista.length === 0) {
+            mjesecnaListaEl.innerHTML = '<li>Još nema zabilježenih rezultata za ovaj mjesec.</li>';
+            return;
+        }
+
+        mjesecnaListaEl.innerHTML = '';
+        rangLista.forEach((igrac, idx) => {
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span>#${idx + 1} <strong>${igrac.nickname}</strong> (${igrac.gamesPlayed} dan.)</span>
+                <span><strong>${igrac.totalScore}</strong> bod.</span>
+            `;
+            mjesecnaListaEl.appendChild(li);
+        });
+    } catch (err) {
+        mjesecnaListaEl.innerHTML = `<li>Mjesečna ljestvica još nije dostupna na API-ju (${err.message}).</li>`;
+    }
+}
+
 async function posaljiDnevniRezultat(won, pokusajaIskoristeno) {
     if (trenutniMod !== 'dnevni' || rezultatPoslanZaDan) return;
 
@@ -295,7 +257,7 @@ async function pokreniDnevniMod() {
     const vecOdigrano = localStorage.getItem(`wordlecro_daily_done_${dan}`);
     if (vecOdigrano) {
         const spremljeno = JSON.parse(vecOdigrano);
-        score = spremljeno.score || 0;
+        score = typeof spremljeno.score === 'number' ? spremljeno.score : 0;
         rezultatPoslanZaDan = true;
         igraGotova = true;
         sinkronizirajHintove();
@@ -312,6 +274,17 @@ async function pokreniDnevniMod() {
 
 document.getElementById('btn-mod-infinite').addEventListener('click', pokreniInfiniteMod);
 document.getElementById('btn-mod-dnevni').addEventListener('click', pokreniDnevniMod);
+document.getElementById('btn-mjesecna-ljestvica').addEventListener('click', () => {
+    const vecOtvoren = !mjesecniPanelEl.classList.contains('skriveno');
+    if (vecOtvoren) {
+        mjesecniPanelEl.classList.add('skriveno');
+    } else {
+        dohvatiMjesecnuLjestvicu(dohvatiTekuciMjesec());
+    }
+});
+document.getElementById('btn-osvjezi-mjesecnu').addEventListener('click', () => {
+    dohvatiMjesecnuLjestvicu(dohvatiTekuciMjesec());
+});
 document.getElementById('btn-spremi-nick').addEventListener('click', () => {
     spremiNadimak(nickInputEl.value);
 });
@@ -437,7 +410,7 @@ function osvjeziStatus() {
 }
 
 function promijeniScore(delta) {
-    score = Math.max(0, score + delta);
+    score = score + delta;
     osvjeziStatus();
 }
 
@@ -471,7 +444,7 @@ function prikaziHint(razina) {
         );
         tekst = `💡 Hint 1 (Slova u riječi): ${jedinstvenaSlova.join(', ')}`;
     } else if (razina === 2) {
-        const opis = OPISI_RIJECI[tajnaRijecRaw] || `Riječ od ${duljinaRijeci} slova/tokena.`;
+        const opis = opisiRijeci[tajnaRijecRaw] || `Riječ od ${duljinaRijeci} slova/tokena.`;
         tekst = `💡 Hint 2 (Opis): ${opis}`;
     } else if (razina === 3) {
         const izmijesano = izmijesajNiz(tajnaRijec).map(detokeniziraj);
@@ -694,11 +667,19 @@ function pokreniNovuIgru(zadanaRijec = null) {
 
 async function ucitajRjecnik(pokreniOdmah = true) {
     try {
-        const res = await fetch('rijeci.json');
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const podaci = await res.json();
+        const [rijeciRes, opisiRes] = await Promise.all([
+            fetch('rijeci.json'),
+            fetch('opisi.json').catch(() => null)
+        ]);
+
+        if (!rijeciRes.ok) throw new Error(`HTTP ${rijeciRes.status}`);
+        const podaci = await rijeciRes.json();
         if (!Array.isArray(podaci) || podaci.length === 0) {
             throw new Error('Prazan ili neispravan rijeci.json');
+        }
+
+        if (opisiRes && opisiRes.ok) {
+            opisiRijeci = await opisiRes.json();
         }
 
         rjecnik = [...new Set(

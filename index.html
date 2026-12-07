@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WordleCRO</title>
+    <link rel="icon" type="image/png" href="vrsarce.jpg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,16 +13,38 @@
 
     <!-- MAIN MENI -->
     <section id="main-meni" aria-label="Glavni izbornik">
+        <div class="meni-uvod">
+            <p>
+                <strong>WordleCRO</strong> je hrvatska verzija Wordlea s podrškom za slova <strong>Č, Ć, Đ, Š, Ž</strong> i digrafe <strong>LJ, NJ, DŽ</strong>.
+                U 6 pokušaja pogađaš skrivenu riječ uz pomoć boja (zeleno = točno slovo i mjesto, žuto = slovo je u riječi ali na drugom mjestu, sivo = slova nema u riječi) te opcionalne hintove.
+            </p>
+            <p class="meni-nacini-info">
+                <strong>Modovi:</strong> <em>Infinite</em> za neograničenu vježbu i <em>Dnevni</em> za jedan zadatak dnevno uz bodovanje i ljestvicu.
+            </p>
+        </div>
+
         <p class="meni-opis">Odaberi način igre:</p>
         <div class="meni-opcije">
-            <button type="button" id="btn-mod-infinite" class="meni-btn meni-btn-primarni">
+            <button type="button" id="btn-mod-infinite" class="meni-btn">
                 <strong>Infinite Wordle</strong>
                 <span>Neograničene riječi i vježba</span>
             </button>
             <button type="button" id="btn-mod-dnevni" class="meni-btn">
                 <strong>Dnevni Wordle</strong>
-                <span>Jedna riječ dnevno · MongoDB ljestvica</span>
+                <span>Jedna riječ dnevno · ljestvica svih igrača s osvojenim bodovima za dan</span>
             </button>
+            <button type="button" id="btn-mjesecna-ljestvica" class="meni-btn">
+                <strong>Mjesečna ljestvica</strong>
+                <span>Ukupni zbroj bodova igrača za tekući mjesec</span>
+            </button>
+        </div>
+
+        <div id="mjesecni-panel" class="mjesecni-panel skriveno" aria-label="Mjesečna ljestvica">
+            <div class="ljestvica-zaglavlje">
+                <strong id="mjesecni-naslov">Mjesečni poredak</strong>
+                <button type="button" id="btn-osvjezi-mjesecnu" class="sporedni-btn">Osvježi</button>
+            </div>
+            <ol id="mjesecna-lista" class="scrollable-lista"></ol>
         </div>
     </section>
 
@@ -49,7 +72,7 @@
                     <strong>Dnevna ljestvica</strong>
                     <button type="button" id="btn-osvjezi-ljestvicu" class="sporedni-btn">Osvježi</button>
                 </div>
-                <ol id="ljestvica-lista"></ol>
+                <ol id="ljestvica-lista" class="scrollable-lista"></ol>
             </div>
         </section>
 
